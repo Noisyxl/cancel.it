@@ -22,3 +22,10 @@ Every card is one line in `APPS` in `data.js`: name, what you get, free with, fo
 - Textbook pictures: [OpenStax](https://openstax.org), CC BY-NC-SA 4.0, so not for commercial use.
 - Phone screens on the cards are drawings, not real app screens.
 - Names and logos belong to their owners. This site is not connected to them.
+
+## The money part
+
+- "What do you pay for?" adds up the visitor's subscriptions. The first buttons are in `QUICK` in `data.js`.
+- `m` in `APPS` is the price for a month: about right for the US in December 2026. The visitor can change it.
+- `x` in `APPS` is the page where people cancel. Without it, the button opens a web search.
+- "My plan" has a checklist and 4 ready texts to copy. The list stays in the visitor's browser.
