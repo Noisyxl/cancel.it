@@ -93,7 +93,7 @@ dialog input{width:100%;height:54px;border:2px solid #D6D1C2;border-radius:14px;
 <script>
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],N=APPS.length,IMG=n=>'p/'+n+'.webp',KEY='<svg viewBox="0 0 24 24" width="18" aria-hidden="true"><path fill="currentColor" d="M7.5 7a5 5 0 1 0 4.6 7H15v3h3v-3h4v-4H12.1A5 5 0 0 0 7.5 7Zm0 3.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Z"/></svg>';
 let S={n:0,pay:{},done:{}};try{S={...S,...JSON.parse(localStorage.getItem('insertlinkapps')||'{}')}}catch(e){}
-const save=()=>{try{localStorage.setItem('insertlinkapps',JSON.stringify(S))}catch(e){}},open_=()=>S.n>=2;
+const save=()=>{try{localStorage.setItem('insertlinkapps',JSON.stringify(S))}catch(e){}},open_=()=>true;
 const soon=a=>{if(!a.end)return'';const d=Math.ceil((new Date(a.end+'T23:59:59')-Date.now())/864e5);return d>0?(d==1?'Last day':d+' days left'):''};
 // an answer sheet, a little different for every exam
 const sheet=i=>{let s='';for(let r=0;r<9;r++){const p=(i*7+r*3+r*r)%4;s+=`<text x="9" y="${31+r*11}" font-size="6" fill="#66645C">${r+1}</text>`;for(let c=0;c<4;c++)s+=`<circle cx="${25+c*14}" cy="${29+r*11}" r="4" fill="${c==p?'#1A1A18':'none'}" stroke="#8b877a" stroke-width=".8"/>`;if((i+r)%3)s+=`<path d="M79 ${29+r*11}l3 3 6-7" fill="none" stroke="#D93A25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`}return`<svg class="pp" viewBox="0 0 100 130" aria-hidden="true"><text x="9" y="16" font-size="8" font-weight="800" fill="#1A1A18">Answers</text>${s}</svg>`};
@@ -318,17 +318,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(b
 const go=i=>open_()?show(i):gate(()=>show(i));
 $('#m').onclick=e=>{const p=e.target.closest('.ip');if(p)return tog(+p.dataset.p);const k=e.target.closest('.k');if(k)go(+k.dataset.i)};$$('.op').forEach(b=>b.onclick=()=>open_()?show(Math.floor(Math.random()*N)):gate());
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target==d||e.target.closest('[data-x]'))d.close()}));
-const RX=/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)\/status\/(\d+)/i;
-const PID=p=>(p.match(/status\/(\d+)/)||[])[1];
-function bad(v){const m=v.trim().match(RX);if(!m)return'That is not a post link. On X press Share, then Copy link';const own=ACCOUNTS.find(a=>a.toLowerCase()==m[1].toLowerCase()),post=POSTS.find(p=>PID(p)==m[2]);S.a=post?post.match(RX)[1]:own;return S.a?'':'This post does not open the site. Use the post that sent you here'}
-let went=0,after=null;function gate(t){after=t||null;step();if(!$('#ga').open)$('#ga').showModal();const i=$('#li');if(i)i.focus()}
-function step(){
- if(S.n==0){$('#gb').innerHTML=`${mine().length?`<h2>You pay ${usd(sum(mine())*12)} a year</h2><p>Paste the X post that brought you here. We show a free way for each app.</p>`:'<h2>You paid for this?</h2><p>Paste the X post that brought you here and open all 100.</p>'}<form><input id="li" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://x.com/.../status/..." aria-label="Post link"><p class="er" role="alert"></p><button class="b">Continue</button></form><p class="hp">No link? Any post by us works.</p>`;
-  $('#gb form').onsubmit=e=>{e.preventDefault();const t=bad($('#li').value);if(t){$('.er').textContent=t;return}S.n=1;save();step()}}
- else{$('#gb').innerHTML=`<h2>Link accepted</h2><p>Last step. Follow @${S.a} on X, then come back here.</p><a class="b" id="fo" href="https://x.com/intent/follow?screen_name=${S.a}" target="_blank" rel="noopener">Follow @${S.a}</a>${went?'<button class="b q" id="fk">I followed, show me how</button>':''}`;
-  $('#fo').onclick=()=>{went=1;setTimeout(step,1500)};const k=$('#fk');if(k)k.onclick=()=>{S.n=2;save();$('#ga').close();const b=$('#boom');b.hidden=false;setTimeout(ui,500);setTimeout(()=>{b.hidden=true;const f=after;after=null;if(f)f()},matchMedia('(prefers-reduced-motion:reduce)').matches?700:1750)}}
-}
-
+const gate=f=>{if(typeof f=='function')f()};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const pit=$('#pit'),cv=$('#fx'),x=cv.getContext('2d'),im=new Image();im.src='things.webp';let W,H,D,sz,cap,seen=1,mx=-999,my=-999,px=0,py=0;
  const fit=()=>{D=Math.min(2,devicePixelRatio||1);W=pit.clientWidth;H=pit.offsetTop+pit.clientHeight;sz=W<700?74:Math.min(112,W*.088);cap=Math.round(W/sz*1.55);cv.style.height=H+'px';cv.width=W*D;cv.height=H*D};fit();addEventListener('resize',fit);addEventListener('load',fit);
  if(window.IntersectionObserver)new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);

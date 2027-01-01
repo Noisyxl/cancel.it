@@ -4,15 +4,6 @@ Wait, it's free? 100 things people pay for every month, and a legal free way to 
 
 Plain HTML, no build step. Open `index.html` or turn on GitHub Pages for the `main` branch.
 
-## Open the site with your posts
-
-Edit the top of `data.js`:
-
-- `ACCOUNTS`: X names. Any post of these accounts opens the site.
-- `POSTS`: links of single posts that open it too.
-
-After the link, the visitor is asked to follow the author of that post. The site cannot check the follow.
-
 ## Change a card
 
 Every card is one line in `APPS` in `data.js`: name, what you get, free with, for whom, steps, a note and the official link.
